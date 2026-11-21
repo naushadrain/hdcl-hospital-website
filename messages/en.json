@@ -1,0 +1,71 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "departments": "Departments",
+    "doctors": "Doctors",
+    "notices": "Notices",
+    "contact": "Contact"
+  },
+  "common": {
+    "contactUs": "Contact Us",
+    "login": "Login",
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "menu": "Menu",
+    "language": "Language",
+    "emergency": "Emergency"
+  },
+  "hero": {
+    "badge": "YOUR HEALTH, OUR PRIORITY",
+    "title1": "Healthcare",
+    "title2": "Services",
+    "title3": "For You",
+    "description": "HDCL Hospital is committed to providing quality healthcare services through experienced medical professionals, modern facilities and compassionate care.",
+    "cta": "Contact Our Hospital",
+    "f1Title": "24/7 Emergency Care",
+    "f1Desc": "Reliable emergency medical support when you need it.",
+    "f2Title": "Experienced Medical Team",
+    "f2Desc": "Qualified doctors and healthcare professionals.",
+    "f3Title": "Patient Focused Service",
+    "f3Desc": "Compassionate care for every patient."
+  },
+  "home": {
+    "welcomeEyebrow": "Welcome to HDCL Hospital",
+    "welcomeTitle": "Trusted care for every family",
+    "welcomeText": "For over 15 years we have served our community with honest, affordable and modern medical care. Our team of specialists, nurses and staff work together to put patients first.",
+    "overviewTitle": "Hospital at a glance",
+    "servicesEyebrow": "Our Services",
+    "servicesTitle": "Complete care under one roof",
+    "departmentsEyebrow": "Departments",
+    "departmentsTitle": "Specialized medical departments",
+    "doctorsEyebrow": "Our Doctors",
+    "doctorsTitle": "Meet our specialists",
+    "yearsExp": "{years} years experience",
+    "facilitiesEyebrow": "Facilities",
+    "facilitiesTitle": "Modern infrastructure",
+    "whyEyebrow": "Why Choose Us",
+    "whyTitle": "Why patients trust HDCL",
+    "why1": "Qualified & experienced doctors",
+    "why2": "Affordable treatment packages",
+    "why3": "Modern diagnostic equipment",
+    "why4": "Clean, safe & patient-friendly environment",
+    "noticesEyebrow": "Latest Updates",
+    "noticesTitle": "Notices & news",
+    "galleryEyebrow": "Gallery",
+    "galleryTitle": "Inside our hospital"
+  },
+  "notices": {
+    "title": "Notices & News",
+    "description": "Latest announcements, events and news from HDCL Hospital.",
+    "empty": "No notices published yet.",
+    "back": "Back to notices"
+  },
+  "footer": {
+    "about": "Quality healthcare with compassion, available for every family.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact",
+    "rights": "All rights reserved."
+  }
+}
