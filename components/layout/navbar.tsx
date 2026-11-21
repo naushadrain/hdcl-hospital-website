@@ -11,7 +11,7 @@ export default function Navbar() {
         <Link
           key={item.key}
           href={item.href}
-          className="text-sm font-medium text-gray-700 transition hover:text-[#0756A5]"
+          className="text-sm font-medium text-gray-700 transition hover:text-brand"
         >
           {t(item.key)}
         </Link>

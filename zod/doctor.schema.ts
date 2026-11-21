@@ -3,10 +3,14 @@ import { z } from "zod";
 export const doctorSchema = z.object({
   id: z.string(),
   name: z.string().min(2),
+  // Leadership title shown as a badge, e.g. "Chairman", "Director"
+  role: z.string().optional(),
   specialization: z.string().min(2),
   department: z.string().min(2),
-  qualification: z.string().min(2),
-  experience: z.number().int().min(0),
+  qualification: z.string().optional(),
+  background: z.string().optional(),
+  // Path inside /public, e.g. "/images/doctors/rajesh-shah.webp"
+  photo: z.string().optional(),
 });
 
 export type Doctor = z.infer<typeof doctorSchema>;

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#015f99"/>
+      <stop offset="1" stop-color="#0b2340"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <circle cx="480" cy="90" r="140" fill="#ffffff" opacity="0.06"/>
+  <circle cx="90" cy="420" r="160" fill="#ffffff" opacity="0.05"/>
+  <!-- heart with ECG line -->
+  <path transform="translate(300 200)" d="M0 70 C-90 10 -110 -40 -80 -70 C-55 -95 -15 -85 0 -55 C15 -85 55 -95 80 -70 C110 -40 90 10 0 70Z" fill="#e24c33"/>
+  <polyline transform="translate(300 200)" points="-95,-10 -40,-10 -25,-40 -5,25 12,-25 25,-10 95,-10" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="300" y="345" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="700" fill="#ffffff">HDCL</text>
+  <text x="300" y="380" text-anchor="middle" font-family="sans-serif" font-size="17" letter-spacing="1" fill="#cfe6f7">Heart &amp; Diabetes Centre Lahan</text>
+</svg>

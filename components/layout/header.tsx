@@ -1,74 +1,40 @@
-
-import Link from "next/link";
-import { Menu, Search, ChevronDown } from "lucide-react";
-
-const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Doctors", href: "/doctors" },
-  { name: "Facilities", href: "/departments" },
-  { name: "Contact", href: "/contact" },
-];
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { siteConfig } from "@/config/site";
+import Navbar from "./navbar";
+import MobileNav from "./mobile-nav";
 
 export default function Header() {
-  return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+  const t = useTranslations("common");
 
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-xl font-bold text-blue-700">
-            H
-          </div>
-          <div>
-            <h2 className="text-lg font-bold text-[#0756A5]">
-              HDCL HOSPITAL
-            </h2>
-            <p className="text-[10px] tracking-wider text-gray-500">
-              CARE WITH COMPASSION
-            </p>
-          </div>
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
+      <div className="relative mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+        {/* Logo (cropped version of public/logo.png) */}
+        <Link href="/" className="flex shrink-0 items-center" aria-label={`${siteConfig.name} home`}>
+          <Image
+            src={siteConfig.logo}
+            alt={`${siteConfig.shortName} - ${siteConfig.name}`}
+            width={979}
+            height={241}
+            priority
+            className="h-11 w-auto md:h-12"
+          />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="flex items-center gap-1 text-sm font-medium text-gray-700 transition hover:text-blue-700"
-            >
-              {link.name}
-              {(link.name === "About" ||
-                link.name === "Services") && (
-                <ChevronDown size={15} />
-              )}
-            </Link>
-          ))}
-        </nav>
+        <Navbar />
 
-        {/* Right Actions */}
         <div className="hidden items-center gap-5 lg:flex">
-          <button aria-label="Search">
-            <Search size={21} />
-          </button>
-
           <Link
-            href="/contact"
-            className="rounded-full bg-[#0756A5] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#0B2340]"
+            href="/#contact"
+            className="rounded-full bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand"
           >
-            Contact Us
+            {t("contactUs")}
           </Link>
         </div>
 
-        {/* Mobile Menu Icon */}
-        <button
-          className="lg:hidden"
-          aria-label="Open menu"
-        >
-          <Menu size={27} />
-        </button>
+        <MobileNav />
       </div>
     </header>
   );

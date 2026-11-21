@@ -1,5 +1,6 @@
 "use client";
 
+import NextLink from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -37,9 +38,9 @@ export default function MobileNav() {
             ))}
             <div className="flex items-center justify-between pt-4">
               <LanguageSwitcher className="text-gray-700" />
-              <a href="/admin/login" className="text-sm text-[#0756A5]">
+              <NextLink href="/admin/login" className="text-sm text-brand">
                 {t("common.login")}
-              </a>
+              </NextLink>
             </div>
           </nav>
         </div>

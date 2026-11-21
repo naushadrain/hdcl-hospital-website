@@ -1,93 +1,139 @@
 import type { Department } from "@/zod/department.schema";
 import type { Doctor } from "@/zod/doctor.schema";
 
-// Sample CMS content. Replace with data from your database / CMS API later.
+// Hospital content. Later this will come from the database via the admin CMS.
 
 export const departments: Department[] = [
-  { slug: "cardiology", name: "Cardiology", icon: "heart", description: "Diagnosis and treatment of heart and blood vessel conditions." },
-  { slug: "neurology", name: "Neurology", icon: "brain", description: "Care for disorders of the brain, spine and nervous system." },
-  { slug: "orthopedics", name: "Orthopedics", icon: "bone", description: "Bone, joint and muscle care including surgery and rehab." },
-  { slug: "pediatrics", name: "Pediatrics", icon: "baby", description: "Complete healthcare for infants, children and adolescents." },
-  { slug: "gynecology", name: "Gynecology & Obstetrics", icon: "users", description: "Women's health, pregnancy care and safe delivery." },
-  { slug: "general-medicine", name: "General Medicine", icon: "stethoscope", description: "Primary care and treatment for common illnesses." },
+  {
+    slug: "cardiology",
+    name: "Cardiology",
+    icon: "heart",
+    description: "Diagnosis and treatment of heart conditions by consultant cardiologists, with ECG, Echo, TMT and Holter monitoring.",
+  },
+  {
+    slug: "general-medicine",
+    name: "General Medicine (Physician)",
+    icon: "stethoscope",
+    description: "Consultant physician care for diabetes, blood pressure, thyroid and other medical conditions.",
+  },
+  {
+    slug: "pathology",
+    name: "Pathology / Laboratory",
+    icon: "flask",
+    description: "Comprehensive laboratory services including blood sugar, HbA1c, lipid profile, kidney and liver function tests.",
+  },
 ];
 
+// Photos: optimized copies in public/images/doctors/ (originals stay in public/images/)
 export const doctors: Doctor[] = [
-  { id: "1", name: "Dr. Aarav Sharma", specialization: "Cardiologist", department: "Cardiology", qualification: "MBBS, MD, DM", experience: 15 },
-  { id: "2", name: "Dr. Sita Karki", specialization: "Gynecologist", department: "Gynecology & Obstetrics", qualification: "MBBS, MS", experience: 12 },
-  { id: "3", name: "Dr. Ramesh Thapa", specialization: "Orthopedic Surgeon", department: "Orthopedics", qualification: "MBBS, MS (Ortho)", experience: 10 },
-  { id: "4", name: "Dr. Priya Adhikari", specialization: "Pediatrician", department: "Pediatrics", qualification: "MBBS, MD", experience: 8 },
+  {
+    id: "bal-krishna-orgyan",
+    name: "Dr. Bal Krishna Orgyan",
+    role: "Chairman",
+    specialization: "Chairman, HDCL",
+    department: "Management",
+    photo: "/images/doctors/bal-krishna-orgyan.webp",
+  },
+  {
+    id: "sanjay-prasad-sah",
+    name: "Dr. Sanjay Prasad Sah",
+    role: "Director",
+    specialization: "Consultant Physician",
+    department: "General Medicine",
+    qualification: "MBBS, MD",
+    background: "Consultant Physician with over 16 years of experience",
+    photo: "/images/doctors/sanjay-prasad-sah.webp",
+  },
+  {
+    id: "rajesh-shah",
+    name: "Dr. Rajesh Shah",
+    specialization: "Consultant Cardiologist",
+    department: "Cardiology",
+    qualification: "MBBS, MD (Cardiology)",
+    background: "Consultant Cardiologist at Sahid Gangalal National Heart Centre",
+    photo: "/images/doctors/rajesh-shah.webp",
+  },
+  {
+    id: "dipendra-singh",
+    name: "Dr. Dipendra Singh",
+    specialization: "Consultant Cardiologist",
+    department: "Cardiology",
+    qualification: "MBBS, MD, DM Cardiology",
+    background: "Consultant Cardiologist from Nobel Medical College, Biratnagar",
+    photo: "/images/doctors/dipendra-singh.webp",
+  },
 ];
 
 export const services = [
-  { title: "Emergency & Trauma", icon: "siren", description: "24/7 emergency unit with ambulance support." },
-  { title: "Outpatient (OPD)", icon: "clipboard", description: "Specialist consultations every working day." },
-  { title: "Laboratory", icon: "flask", description: "Accurate pathology and diagnostic tests." },
-  { title: "Radiology", icon: "scan", description: "X-ray, ultrasound, CT and digital imaging." },
-  { title: "Pharmacy", icon: "pill", description: "In-house pharmacy open around the clock." },
-  { title: "Health Check-up", icon: "activity", description: "Preventive health packages for all ages." },
+  { title: "OPD Consultations", icon: "clipboard", description: "Consultations with visiting cardiologists and our consultant physician." },
+  { title: "ECG & Echocardiogram", icon: "heartPulse", description: "Heart rhythm recording and ultrasound imaging of the heart (Echo)." },
+  { title: "TMT & Holter ECG", icon: "activity", description: "Treadmill stress test and 24-hour Holter heart monitoring." },
+  { title: "Laboratory Services", icon: "flask", description: "Comprehensive pathology and diagnostic blood tests." },
+  { title: "Whole Body Checkup", icon: "shield", description: "Deluxe and General health checkup packages." },
+  { title: "Free Health Camps", icon: "users", description: "Free screening camps and school health awareness programs." },
 ] as const;
 
 export const facilities = [
-  "Intensive Care Unit (ICU)",
-  "Modern Operation Theatres",
-  "Neonatal ICU (NICU)",
-  "Dialysis Unit",
-  "Digital X-Ray & CT Scan",
-  "24/7 Ambulance Service",
-  "Private & General Wards",
-  "Physiotherapy Center",
+  "ECG (Electrocardiogram)",
+  "Echocardiogram (Echo)",
+  "TMT (Treadmill Test)",
+  "Holter ECG Monitoring",
+  "Comprehensive Laboratory",
+  "Deluxe Whole Body Checkup",
+  "General Whole Body Checkup",
+  "Free Health Screening Camps",
 ];
 
 export const stats = [
-  { label: "Expert Doctors", value: "50+" },
-  { label: "Hospital Beds", value: "150" },
-  { label: "Happy Patients", value: "25k+" },
-  { label: "Years of Service", value: "15+" },
+  { label: "Consultant Specialists", value: "3" },
+  { label: "Departments", value: "3" },
+  { label: "Cardiac Tests (ECG · Echo · TMT · Holter)", value: "4" },
+  { label: "Free Health Camps", value: "Regular" },
 ];
 
 export type Notice = {
   slug: string;
   title: string;
   date: string; // ISO date (YYYY-MM-DD)
-  category: "Notice" | "News" | "Event";
+  category: "Notice" | "Schedule" | "Camp" | "Offer";
   excerpt: string;
   content: string;
 };
 
+// SAMPLE notices — replace with real announcements (or manage them from the admin panel).
 export const notices: Notice[] = [
   {
-    slug: "free-health-camp-2026",
-    title: "Free Health Camp on December 5",
-    date: "2026-11-18",
-    category: "Event",
-    excerpt: "Join our free general health check-up camp for the local community.",
+    slug: "visiting-cardiologist-schedule",
+    title: "Visiting Cardiologist Schedule",
+    date: "2026-11-20",
+    category: "Schedule",
+    excerpt: "Consultant cardiologists will be available for OPD this month. Book your ticket in advance.",
     content:
-      "HDCL Hospital is organizing a free health camp on December 5 from 9:00 AM to 3:00 PM. Services include blood pressure, blood sugar, eye check-up and consultation with general physicians. All are welcome.",
+      "Dr. Rajesh Shah and Dr. Dipendra Singh will be available for cardiac OPD consultations. Please contact 033-590107 or 9801324349 for exact dates, ticket times and advance booking.",
   },
   {
-    slug: "new-opd-hours",
-    title: "Revised OPD Hours from December",
-    date: "2026-11-10",
-    category: "Notice",
-    excerpt: "Outpatient department timings will change starting December 1.",
+    slug: "free-health-screening-camp",
+    title: "Free Health Screening Camp",
+    date: "2026-11-15",
+    category: "Camp",
+    excerpt: "Free blood pressure, blood sugar and heart screening for the community.",
     content:
-      "From December 1, OPD services will run Sunday to Friday, 8:00 AM to 5:00 PM. Emergency services remain available 24/7.",
+      "HDCL, with the support of NHDRA, is organizing a free health screening camp including blood pressure, blood sugar and basic heart check-ups. Everyone is welcome. Contact us for the date and venue.",
   },
   {
-    slug: "new-ct-scan-machine",
-    title: "New 128-Slice CT Scan Installed",
-    date: "2026-10-28",
-    category: "News",
-    excerpt: "Our radiology department now offers faster and more precise imaging.",
+    slug: "whole-body-checkup-packages",
+    title: "Whole Body Checkup Packages",
+    date: "2026-11-01",
+    category: "Offer",
+    excerpt: "Deluxe and General whole body checkup packages are now available.",
     content:
-      "We have installed a new 128-slice CT scanner that provides faster scans with lower radiation dose, improving diagnosis for cardiac, neuro and trauma cases.",
+      "Take care of your health with our Deluxe and General whole body checkup packages, including laboratory tests, ECG and physician consultation. Call 033-590107 for package details and prices.",
   },
 ];
 
 export const galleryItems = [
-  { title: "Reception", color: "from-sky-200 to-blue-300" },
-  { title: "ICU", color: "from-cyan-200 to-teal-300" },
-  { title: "Operation Theatre", color: "from-indigo-200 to-blue-300" },
-  { title: "Health Camp", color: "from-emerald-200 to-teal-300" },
+  { title: "Cardiac OPD", color: "from-sky-100 to-blue-200" },
+  { title: "Echo & ECG", color: "from-red-100 to-orange-200" },
+  { title: "Laboratory", color: "from-blue-100 to-sky-200" },
+  { title: "Free Health Camp", color: "from-red-100 to-rose-200" },
 ];
