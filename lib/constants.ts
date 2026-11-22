@@ -64,6 +64,14 @@ export const doctors: Doctor[] = [
   },
 ];
 
+// Visiting specialist schedule. `specialty` and `schedule` are translation keys
+// under "schedule.*" in messages/<locale>.json.
+export const visitingSchedule = [
+  { doctorId: "rajesh-shah", specialty: "cardiology", schedule: "announced" },
+  { doctorId: "dipendra-singh", specialty: "cardiology", schedule: "announced" },
+  { doctorId: "sanjay-prasad-sah", specialty: "physician", schedule: "regularOpd" },
+] as const;
+
 export const services = [
   { title: "OPD Consultations", icon: "clipboard", description: "Consultations with visiting cardiologists and our consultant physician." },
   { title: "ECG & Echocardiogram", icon: "heartPulse", description: "Heart rhythm recording and ultrasound imaging of the heart (Echo)." },

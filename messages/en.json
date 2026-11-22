@@ -95,5 +95,22 @@
     "quickLinks": "Quick Links",
     "contact": "Contact",
     "rights": "All rights reserved."
+  },
+  "schedule": {
+    "eyebrow": "Visiting Specialist Schedule",
+    "title": "When our specialists are available",
+    "doctor": "Doctor",
+    "specialty": "Specialty",
+    "visitingSchedule": "Visiting Schedule",
+    "cardiology": "Cardiology",
+    "physician": "Physician",
+    "announced": "As per announced schedule",
+    "regularOpd": "Regular OPD",
+    "note": "For the latest visiting schedule and ticket time, please check our <notices>News & Notices</notices> section or contact us."
+  },
+  "camp": {
+    "title": "Free Health Screening Camps",
+    "description": "Regular heart and diabetes screening camps in the community.",
+    "cta": "View Upcoming Camps"
   }
 }
