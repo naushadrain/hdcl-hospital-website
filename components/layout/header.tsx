@@ -27,7 +27,7 @@ export default function Header() {
 
         <div className="hidden items-center gap-5 lg:flex">
           <Link
-            href="/#contact"
+            href="/contact"
             className="rounded-full bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand"
           >
             {t("contactUs")}

@@ -6,7 +6,10 @@
     "departments": "Departments",
     "doctors": "Doctors",
     "notices": "Notices",
-    "contact": "Contact"
+    "contact": "Contact",
+    "camps": "Health Camps",
+    "gallery": "Gallery",
+    "faq": "FAQ"
   },
   "common": {
     "contactUs": "Book Appointment",
@@ -17,7 +20,10 @@
     "language": "Language",
     "emergency": "Emergency",
     "phone": "Phone",
-    "mobile": "Mobile"
+    "mobile": "Mobile",
+    "bookShort": "Book appointment",
+    "previous": "Previous",
+    "next": "Next"
   },
   "hero": {
     "badge": "SUPPORTED BY NHDRA",
@@ -47,8 +53,8 @@
     "servicesTitle": "Complete heart and diabetes care",
     "departmentsEyebrow": "Departments",
     "departmentsTitle": "Our key departments",
-    "doctorsEyebrow": "Medical Specialists",
-    "doctorsTitle": "Our leadership & specialists",
+    "doctorsEyebrow": "Our Specialist Team",
+    "doctorsTitle": "Meet our specialists",
     "facilitiesEyebrow": "Facilities",
     "facilitiesTitle": "Diagnostic tests & packages",
     "whyEyebrow": "Why Choose Us",
@@ -112,5 +118,148 @@
     "title": "Free Health Screening Camps",
     "description": "Regular heart and diabetes screening camps in the community.",
     "cta": "View Upcoming Camps"
+  },
+  "stats": {
+    "specialists": "Consultant Specialists",
+    "departments": "Departments",
+    "cardiacTests": "Cardiac Tests (ECG · Echo · TMT · Holter)",
+    "experience": "Years of Physician Experience"
+  },
+  "cta": {
+    "title": "Need heart or diabetes care?",
+    "description": "Book an appointment with our specialists or call us — our team will help you choose the right consultation.",
+    "book": "Book an Appointment"
+  },
+  "gallery": {
+    "filter": "Filter photos",
+    "all": "All",
+    "hospital": "Hospital",
+    "team": "Our Team",
+    "facilities": "Facilities",
+    "camps": "Health Camps",
+    "comingSoon": "Photo coming soon",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "viewAll": "View full gallery"
+  },
+  "pages": {
+    "about": {
+      "title": "About HDCL",
+      "description": "Heart & Diabetes Center Lahan is a specialized cardio-diabetic center supported by NHDRA, bringing national-level specialists to Lahan, Siraha."
+    },
+    "services": {
+      "title": "Services & Facilities",
+      "description": "OPD consultations, ECG, Echo, TMT, Holter ECG, laboratory services, whole body checkups and free health camps."
+    },
+    "departments": {
+      "title": "Departments",
+      "description": "Cardiology, General Medicine (Physician) and Pathology / Laboratory — specialized heart and diabetes care under one roof."
+    },
+    "doctors": {
+      "title": "Our Doctors",
+      "description": "Meet our leadership and consultant specialists, and check the visiting schedule."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "A look inside Heart & Diabetes Center Lahan — our hospital, our team, our facilities and our community health camps."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers to common questions about appointments, services, visiting specialists and health camps."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Book an appointment, ask a question or find us at Champapur, Lahan. Call 033-590107 or 9801324349."
+    }
+  },
+  "campsPage": {
+    "metaTitle": "Health Camps",
+    "badge": "Community Healthcare Programs",
+    "heroTitle1": "Upcoming Health",
+    "heroTitle2": "Camps & Events",
+    "heroDescription": "Join Heart & Diabetes Center Lahan for community health screening, heart care awareness and diabetes prevention programs.",
+    "explore": "Explore Health Camps",
+    "contactHdcl": "Contact HDCL",
+    "cardTitle": "Care for Every Heart",
+    "cardText": "Building a healthier community",
+    "communityTitle": "Community First",
+    "communityText": "Health awareness for everyone",
+    "expertTitle": "Expert Care",
+    "expertText": "Professional medical guidance",
+    "earlyTitle": "Early Detection",
+    "earlyText": "Promoting preventive healthcare",
+    "listEyebrow": "Events & Programs",
+    "listTitle": "Upcoming Health Camps",
+    "listDescription": "Explore our community healthcare initiatives.",
+    "searchPlaceholder": "Search health camps...",
+    "clearSearch": "Clear search",
+    "filterLabel": "Filter camps by category",
+    "all": "All Events",
+    "heartCare": "Heart Care",
+    "diabetes": "Diabetes",
+    "community": "Community Health",
+    "featured": "Featured",
+    "resultCount": "{count, plural, =0 {No camps found} =1 {1 camp} other {# camps}}",
+    "noResults": "No health camps match your search.",
+    "resetFilters": "Show all camps",
+    "contactDetails": "Contact for Details",
+    "expectEyebrow": "Our Healthcare Services",
+    "expectTitle": "What You Can Expect",
+    "heartTitle": "Heart Screening",
+    "heartText": "Basic cardiovascular health assessment.",
+    "diabetesTitle": "Diabetes Screening",
+    "diabetesText": "Blood sugar screening and awareness.",
+    "bpTitle": "Blood Pressure",
+    "bpText": "Blood pressure measurement.",
+    "consultTitle": "Doctor Consultation",
+    "consultText": "Consultation with available specialists.",
+    "stepsEyebrow": "Get Started",
+    "stepsTitle": "How to Participate",
+    "step1Title": "Explore Events",
+    "step1Text": "Find a health camp and check its confirmed schedule.",
+    "step2Title": "Contact Our Team",
+    "step2Text": "Call HDCL to ask about registration and availability.",
+    "step3Title": "Visit the Camp",
+    "step3Text": "Follow the confirmed event details shared by our team.",
+    "ctaTitle": "Your Health Matters to Us",
+    "ctaText": "Contact Heart & Diabetes Center Lahan to learn more about upcoming community health programs.",
+    "ctaButton": "Call HDCL: {phone}"
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Where is HDCL located?",
+        "a": "We are at Champapur, Lahan, near Nirmala Mata Temple, Siraha. Open the map on our Contact page for directions."
+      },
+      {
+        "q": "How can I book an appointment?",
+        "a": "Use the booking form on our Contact page, or call 033-590107 / 9801324349. Our team will call you back to confirm."
+      },
+      {
+        "q": "When are the cardiologists available?",
+        "a": "Dr. Rajesh Shah and Dr. Dipendra Singh visit as per the announced schedule. Check our News & Notices section or call 033-590107 for the latest dates and ticket times."
+      },
+      {
+        "q": "Which heart tests are available?",
+        "a": "We offer ECG, Echocardiogram (Echo), TMT (Treadmill Test) and Holter ECG monitoring."
+      },
+      {
+        "q": "Do you treat diabetes?",
+        "a": "Yes. Our consultant physician, Dr. Sanjay Prasad Sah, provides regular OPD for diabetes and other medical conditions, supported by our laboratory."
+      },
+      {
+        "q": "Do you offer whole body checkups?",
+        "a": "Yes, we have Deluxe and General whole body checkup packages. Please call 033-590107 for package details and prices."
+      },
+      {
+        "q": "Are the health camps free?",
+        "a": "Yes, we regularly organize free heart and diabetes screening camps in the community. Dates are announced in our News & Notices section."
+      },
+      {
+        "q": "Who supports HDCL?",
+        "a": "HDCL is supported by the Nepal Heart Disease Relief Association (NHDRA)."
+      }
+    ]
   }
 }

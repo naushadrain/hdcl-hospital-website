@@ -24,7 +24,7 @@ export default function HealthCampBanner() {
           </div>
 
           <Link
-            href="/notices"
+            href="/camps"
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-red shadow-md transition hover:bg-brand-dark hover:text-white"
           >
             {t("cta")} <ArrowRight size={18} />

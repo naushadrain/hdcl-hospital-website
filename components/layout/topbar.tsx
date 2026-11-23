@@ -26,10 +26,10 @@ export default function Topbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          <NextLink href="/admin/login" className="hover:text-blue-300">
+          {/* <NextLink href="/admin/login" className="hover:text-blue-300">
             {t("login")}
-          </NextLink>
-          <span className="text-gray-400">|</span>
+          </NextLink> */}
+          {/* <span className="text-gray-400">|</span> */}
           <LanguageSwitcher />
         </div>
       </div>

@@ -1,26 +1,27 @@
 import { useTranslations } from "next-intl";
-import { ImageIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import SectionContainer from "@/components/shared/section-container";
 import SectionHeading from "@/components/shared/section-heading";
+import GalleryGrid from "@/components/website/gallery/gallery-grid";
 import { galleryItems } from "@/lib/constants";
 
-// Placeholder tiles — swap for real photos (next/image) once you have them.
+// Homepage preview: the first 4 real photos, plus a link to the full gallery.
 export default function GallerySection() {
-  const t = useTranslations("home");
+  const t = useTranslations();
+  const preview = galleryItems.filter((g) => g.image).slice(0, 4);
 
   return (
     <SectionContainer id="gallery">
-      <SectionHeading eyebrow={t("galleryEyebrow")} title={t("galleryTitle")} />
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {galleryItems.map((g) => (
-          <figure
-            key={g.title}
-            className={`flex aspect-square flex-col items-center justify-center rounded-2xl bg-gradient-to-br ${g.color} text-brand-dark`}
-          >
-            <ImageIcon size={34} className="opacity-60" />
-            <figcaption className="mt-2 text-sm font-medium">{g.title}</figcaption>
-          </figure>
-        ))}
+      <SectionHeading eyebrow={t("home.galleryEyebrow")} title={t("home.galleryTitle")} />
+      <GalleryGrid items={preview} />
+      <div className="mt-10 text-center">
+        <Link
+          href="/gallery"
+          className="inline-flex items-center gap-2 rounded-full border border-brand px-6 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
+        >
+          {t("gallery.viewAll")} <ArrowRight size={16} />
+        </Link>
       </div>
     </SectionContainer>
   );

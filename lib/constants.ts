@@ -25,24 +25,38 @@ export const departments: Department[] = [
 ];
 
 // Photos: optimized copies in public/images/doctors/ (originals stay in public/images/)
+// Specialist team (shown in the auto-sliding carousel, in this order).
+// No photo yet? Leave `photo` out and the card shows initials. To add one, put the
+// image in public/images/doctors/ and set `photo: "/images/doctors/<file>"`.
 export const doctors: Doctor[] = [
   {
     id: "bal-krishna-orgyan",
     name: "Dr. Bal Krishna Orgyan",
     role: "Chairman",
-    specialization: "Chairman, HDCL",
-    department: "Management",
+    specialization: "Consultant Cardiac Surgeon",
+    department: "Cardiac Surgery",
+    qualification: "MD, MCh (CTVS)",
+    highlights: ["Heart Centre Coswig, Germany", "Chairman, NHDRA"],
     photo: "/images/doctors/bal-krishna-orgyan.webp",
   },
   {
     id: "sanjay-prasad-sah",
     name: "Dr. Sanjay Prasad Sah",
-    role: "Director",
+    role: "Chief Executive Director",
     specialization: "Consultant Physician",
     department: "General Medicine",
-    qualification: "MBBS, MD",
-    background: "Consultant Physician with over 16 years of experience",
+    qualification: "MBBS, MD (Internal Medicine)",
+    highlights: ["Echocardiography Training, CIMS India", "Over 16 years of experience"],
     photo: "/images/doctors/sanjay-prasad-sah.webp",
+  },
+  {
+    id: "dharmanath-yadav",
+    name: "Dr. Dharmanath Yadav",
+    specialization: "Interventional Cardiologist",
+    department: "Cardiology",
+    qualification: "MBBS, MD",
+    highlights: ["Sahid Gangalal NHC, Kathmandu"],
+    photo: "/images/doctors/Dr.-Brijendra-Kumar-sah.jpeg"
   },
   {
     id: "rajesh-shah",
@@ -50,8 +64,26 @@ export const doctors: Doctor[] = [
     specialization: "Consultant Cardiologist",
     department: "Cardiology",
     qualification: "MBBS, MD (Cardiology)",
-    background: "Consultant Cardiologist at Sahid Gangalal National Heart Centre",
+    highlights: ["Sahid Gangalal NHC, Janakpurdham"],
     photo: "/images/doctors/rajesh-shah.webp",
+  },
+  {
+    id: "kumud-kumar-dhital",
+    name: "Dr. Kumud Kumar Dhital",
+    specialization: "Sr. Consultant Cardiothoracic Surgeon",
+    department: "Cardiothoracic Surgery",
+    qualification: "BSc, MBChB (Oxon), FRCS (Eng), FRCS-CTh (UK), PhD, FRACS, FAMBC",
+    highlights: ["Surgical Director, Heart & Lung Transplant and MCS Program"],
+    photo: "/images/doctors/Dr.-Kumud-Dhital.jpg"
+  },
+  {
+    id: "birjendra-kumar-sah",
+    name: "Dr. Birjendra Kumar Sah",
+    specialization: "Consultant Radiologist",
+    department: "Radiology",
+    qualification: "MBBS, MD (Radiology)",
+    highlights: ["Provincial Hospital Lahan"],
+    photo: "/images/doctors/Dr.-Brijendra-Kumar-sah.jpeg"
   },
   {
     id: "dipendra-singh",
@@ -59,7 +91,7 @@ export const doctors: Doctor[] = [
     specialization: "Consultant Cardiologist",
     department: "Cardiology",
     qualification: "MBBS, MD, DM Cardiology",
-    background: "Consultant Cardiologist from Nobel Medical College, Biratnagar",
+    highlights: ["Nobel Medical College, Biratnagar"],
     photo: "/images/doctors/dipendra-singh.webp",
   },
 ];
@@ -92,12 +124,13 @@ export const facilities = [
   "Free Health Screening Camps",
 ];
 
+// Animated counters. `key` -> messages "stats.<key>"
 export const stats = [
-  { label: "Consultant Specialists", value: "3" },
-  { label: "Departments", value: "3" },
-  { label: "Cardiac Tests (ECG · Echo · TMT · Holter)", value: "4" },
-  { label: "Free Health Camps", value: "Regular" },
-];
+  { key: "specialists", value: doctors.length, suffix: "" },
+  { key: "departments", value: 3, suffix: "" },
+  { key: "cardiacTests", value: 4, suffix: "" },
+  { key: "experience", value: 16, suffix: "+" },
+] as const;
 
 export type Notice = {
   slug: string;
@@ -139,9 +172,64 @@ export const notices: Notice[] = [
   },
 ];
 
-export const galleryItems = [
-  { title: "Cardiac OPD", color: "from-sky-100 to-blue-200" },
-  { title: "Echo & ECG", color: "from-red-100 to-orange-200" },
-  { title: "Laboratory", color: "from-blue-100 to-sky-200" },
-  { title: "Free Health Camp", color: "from-red-100 to-rose-200" },
+// Gallery. `category` -> messages "gallery.<category>".
+// Items without `image` show a "photo coming soon" tile — add photos to public/images/ and set `image`.
+export type GalleryCategory = "hospital" | "team" | "facilities" | "camps";
+export type GalleryItem = { title: string; category: GalleryCategory; image?: string; color: string };
+
+export const galleryItems: GalleryItem[] = [
+  { title: "HDCL Hospital", category: "hospital", image: "/images/hospital/HDCL-hospital.jpeg", color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Bal Krishna Orgyan — Chairman", category: "team", image: "/images/doctors/bal-krishna-orgyan.webp", color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Sanjay Prasad Sah — Director", category: "team", image: "/images/doctors/sanjay-prasad-sah.webp", color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Rajesh Shah", category: "team", image: "/images/doctors/rajesh-shah.webp", color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Dipendra Singh", category: "team", image: "/images/doctors/dipendra-singh.webp", color: "from-sky-100 to-blue-200" },
+  { title: "Cardiac OPD", category: "facilities", color: "from-sky-100 to-blue-200" },
+  { title: "Echo & ECG", category: "facilities", color: "from-red-100 to-orange-200" },
+  { title: "Laboratory", category: "facilities", color: "from-blue-100 to-sky-200" },
+  { title: "Free Health Camp", category: "camps", color: "from-red-100 to-rose-200" },
+];
+
+// Health camps (sample entries — dates are announced in News & Notices).
+// `category` -> messages "campsPage.<category>"
+export type CampCategory = "heartCare" | "diabetes" | "community";
+export type Camp = {
+  id: string;
+  title: string;
+  category: CampCategory;
+  description: string;
+  date: string;
+  location: string;
+  services: string[];
+  featured?: boolean;
+};
+
+export const camps: Camp[] = [
+  {
+    id: "heart-diabetes-screening",
+    title: "Free Heart & Diabetes Screening Camp",
+    category: "heartCare",
+    description: "Community screening program focused on early detection of heart disease and diabetes.",
+    date: "Date to be announced",
+    location: "Lahan, Siraha",
+    services: ["Blood Pressure", "Blood Sugar", "Heart Consultation"],
+    featured: true,
+  },
+  {
+    id: "diabetes-awareness",
+    title: "Diabetes Awareness & Screening Program",
+    category: "diabetes",
+    description: "Learn about diabetes prevention, healthy lifestyle and regular blood sugar monitoring.",
+    date: "Date to be announced",
+    location: "Lahan, Siraha",
+    services: ["Blood Sugar", "Doctor Consultation", "Health Education"],
+  },
+  {
+    id: "community-heart-health",
+    title: "Community Heart Health Camp",
+    category: "community",
+    description: "Promoting heart health through community awareness and basic health screening.",
+    date: "Date to be announced",
+    location: "Siraha District",
+    services: ["BP Checkup", "Heart Screening", "Consultation"],
+  },
 ];

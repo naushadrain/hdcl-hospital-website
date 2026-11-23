@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Activity, CalendarDays, FlaskConical, HeartPulse, Phone, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -32,7 +33,7 @@ export default function HeroSection() {
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-3 rounded-full bg-brand-red px-7 py-4 font-semibold text-white shadow-lg transition hover:bg-brand"
             >
               <CalendarDays size={19} />
@@ -48,13 +49,15 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Image — replace public/images/hospital/hero.svg with a real hospital photo */}
-        <div className="relative mx-auto w-full max-w-xl">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hospital/hero.svg"
-            alt={siteConfig.name}
-            className="h-80 w-full rounded-3xl object-cover shadow-xl md:h-120"
+        {/* Right Image — hospital building */}
+        <div className="relative mx-auto h-80 w-full max-w-xl overflow-hidden rounded-3xl shadow-xl md:h-120">
+          <Image
+            src="/images/hospital/HDCL-hospital.jpeg"
+            alt={`${siteConfig.name} building`}
+            fill
+            priority
+            sizes="(min-width: 1024px) 576px, 100vw"
+            className="object-cover"
           />
         </div>
       </div>

@@ -8,7 +8,8 @@ export const doctorSchema = z.object({
   specialization: z.string().min(2),
   department: z.string().min(2),
   qualification: z.string().optional(),
-  background: z.string().optional(),
+  // Short lines shown under the qualification (institution, positions, ...)
+  highlights: z.array(z.string()).optional(),
   // Path inside /public, e.g. "/images/doctors/rajesh-shah.webp"
   photo: z.string().optional(),
 });

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { MapPin, Phone, Smartphone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { mainNav } from "@/config/navigation";
+import { footerNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { socialLinks } from "@/config/social";
 
@@ -19,19 +19,21 @@ export default function Footer() {
           </div>
           <p className="mt-2 text-sm font-medium text-white">{siteConfig.nameNp}</p>
           <p className="mt-3 text-sm leading-6">{t("footer.about")}</p>
-          <div className="mt-4 flex gap-4 text-sm">
-            {socialLinks.map((s) => (
-              <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className="hover:text-white">
-                {s.name}
-              </a>
-            ))}
-          </div>
+          {socialLinks.length > 0 && (
+            <div className="mt-4 flex gap-4 text-sm">
+              {socialLinks.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className="hover:text-white">
+                  {s.name}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
           <h4 className="font-semibold text-white">{t("footer.quickLinks")}</h4>
           <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
-            {mainNav.map((item) => (
+            {footerNav.map((item) => (
               <li key={item.key}>
                 <Link href={item.href} className="hover:text-white">
                   {t(`nav.${item.key}`)}
