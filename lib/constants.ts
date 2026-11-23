@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+import { doctorPhotos, hospitalBuilding, staffPhotos } from "@/lib/images";
 import type { Department } from "@/zod/department.schema";
 import type { Doctor } from "@/zod/doctor.schema";
 
@@ -24,10 +26,11 @@ export const departments: Department[] = [
   },
 ];
 
-// Photos: optimized copies in public/images/doctors/ (originals stay in public/images/)
 // Specialist team (shown in the auto-sliding carousel, in this order).
-// No photo yet? Leave `photo` out and the card shows initials. To add one, put the
-// image in public/images/doctors/ and set `photo: "/images/doctors/<file>"`.
+// Photos are imported in lib/images.ts (so browsers never show an old cached copy).
+// To add one: put a portrait in public/images/doctors/, import it in lib/images.ts,
+// add it to `doctorPhotos`, then set `photo: doctorPhotos["<doctor-id>"]` here.
+// No photo yet? Leave `photo` out and the card shows initials.
 export const doctors: Doctor[] = [
   {
     id: "bal-krishna-orgyan",
@@ -37,7 +40,7 @@ export const doctors: Doctor[] = [
     department: "Cardiac Surgery",
     qualification: "MD, MCh (CTVS)",
     highlights: ["Heart Centre Coswig, Germany", "Chairman, NHDRA"],
-    photo: "/images/doctors/bal-krishna-orgyan.webp",
+    photo: doctorPhotos["bal-krishna-orgyan"],
   },
   {
     id: "sanjay-prasad-sah",
@@ -47,7 +50,7 @@ export const doctors: Doctor[] = [
     department: "General Medicine",
     qualification: "MBBS, MD (Internal Medicine)",
     highlights: ["Echocardiography Training, CIMS India", "Over 16 years of experience"],
-    photo: "/images/doctors/sanjay-prasad-sah.webp",
+    photo: doctorPhotos["sanjay-prasad-sah"],
   },
   {
     id: "dharmanath-yadav",
@@ -56,7 +59,7 @@ export const doctors: Doctor[] = [
     department: "Cardiology",
     qualification: "MBBS, MD",
     highlights: ["Sahid Gangalal NHC, Kathmandu"],
-    photo: "/images/doctors/Dr.-Brijendra-Kumar-sah.jpeg"
+    photo: doctorPhotos["dharmanath-yadav"],
   },
   {
     id: "rajesh-shah",
@@ -65,7 +68,7 @@ export const doctors: Doctor[] = [
     department: "Cardiology",
     qualification: "MBBS, MD (Cardiology)",
     highlights: ["Sahid Gangalal NHC, Janakpurdham"],
-    photo: "/images/doctors/rajesh-shah.webp",
+    photo: doctorPhotos["rajesh-shah"],
   },
   {
     id: "kumud-kumar-dhital",
@@ -74,7 +77,7 @@ export const doctors: Doctor[] = [
     department: "Cardiothoracic Surgery",
     qualification: "BSc, MBChB (Oxon), FRCS (Eng), FRCS-CTh (UK), PhD, FRACS, FAMBC",
     highlights: ["Surgical Director, Heart & Lung Transplant and MCS Program"],
-    photo: "/images/doctors/Dr.-Kumud-Dhital.jpg"
+    photo: doctorPhotos["kumud-kumar-dhital"],
   },
   {
     id: "birjendra-kumar-sah",
@@ -83,7 +86,7 @@ export const doctors: Doctor[] = [
     department: "Radiology",
     qualification: "MBBS, MD (Radiology)",
     highlights: ["Provincial Hospital Lahan"],
-    photo: "/images/doctors/Dr.-Brijendra-Kumar-sah.jpeg"
+    photo: doctorPhotos["birjendra-kumar-sah"],
   },
   {
     id: "dipendra-singh",
@@ -92,7 +95,7 @@ export const doctors: Doctor[] = [
     department: "Cardiology",
     qualification: "MBBS, MD, DM Cardiology",
     highlights: ["Nobel Medical College, Biratnagar"],
-    photo: "/images/doctors/dipendra-singh.webp",
+    photo: doctorPhotos["dipendra-singh"],
   },
 ];
 
@@ -174,15 +177,36 @@ export const notices: Notice[] = [
 
 // Gallery. `category` -> messages "gallery.<category>".
 // Items without `image` show a "photo coming soon" tile — add photos to public/images/ and set `image`.
-export type GalleryCategory = "hospital" | "team" | "facilities" | "camps";
-export type GalleryItem = { title: string; category: GalleryCategory; image?: string; color: string };
+export type GalleryCategory = "hospital" | "team" | "staff" | "facilities" | "camps";
+// title = name shown on the photo, subtitle = position (optional)
+export type GalleryItem = { title: string; subtitle?: string; category: GalleryCategory; image?: string | StaticImageData; color: string };
+
+// Hospital staff (shown in the gallery under "Hospital Staff").
+// "name" is optional — leave it out and only the position is shown.
+export const staff: { id: keyof typeof staffPhotos; name?: string; position: string }[] = [
+  { id: "mamta-kumari-chaudhary", name: "Mamta Kumari Chaudhary", position: "Receptionist" },
+  { id: "receptionist-2", position: "Receptionist" },
+  { id: "nitesh-kumar-chaudhary", name: "Nitesh Kumar Chaudhary", position: "Lab Assistant" },
+  { id: "health-assistant", name:"Amit Babu Sah", position: "Health Assistant" },
+  { id: "sugawati-das-tatma", name: "Sugawati Das Tatma", position: "Cleaner" },
+];
 
 export const galleryItems: GalleryItem[] = [
-  { title: "HDCL Hospital", category: "hospital", image: "/images/hospital/HDCL-hospital.jpeg", color: "from-sky-100 to-blue-200" },
-  { title: "Dr. Bal Krishna Orgyan — Chairman", category: "team", image: "/images/doctors/bal-krishna-orgyan.webp", color: "from-sky-100 to-blue-200" },
-  { title: "Dr. Sanjay Prasad Sah — Director", category: "team", image: "/images/doctors/sanjay-prasad-sah.webp", color: "from-sky-100 to-blue-200" },
-  { title: "Dr. Rajesh Shah", category: "team", image: "/images/doctors/rajesh-shah.webp", color: "from-sky-100 to-blue-200" },
-  { title: "Dr. Dipendra Singh", category: "team", image: "/images/doctors/dipendra-singh.webp", color: "from-sky-100 to-blue-200" },
+  { title: "HDCL Hospital", category: "hospital", image: hospitalBuilding, color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Bal Krishna Orgyan", subtitle: "Chairman · Consultant Cardiac Surgeon", category: "team", image: doctorPhotos["bal-krishna-orgyan"], color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Sanjay Prasad Sah", subtitle: "Chief Executive Director · Consultant Physician", category: "team", image: doctorPhotos["sanjay-prasad-sah"], color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Rajesh Shah", subtitle: "Consultant Cardiologist", category: "team", image: doctorPhotos["rajesh-shah"], color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Dipendra Singh", subtitle: "Consultant Cardiologist", category: "team", image: doctorPhotos["dipendra-singh"], color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Dharmanath Yadav", subtitle: "Interventional Cardiologist", category: "team", image: doctorPhotos["dharmanath-yadav"], color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Kumud Kumar Dhital", subtitle: "Sr. Consultant Cardiothoracic Surgeon", category: "team", image: doctorPhotos["kumud-kumar-dhital"], color: "from-sky-100 to-blue-200" },
+  { title: "Dr. Birjendra Kumar Sah", subtitle: "Consultant Radiologist", category: "team", image: doctorPhotos["birjendra-kumar-sah"], color: "from-sky-100 to-blue-200" },
+  ...staff.map((s) => ({
+    title: s.name ?? s.position,
+    subtitle: s.name ? s.position : undefined,
+    category: "staff" as const,
+    image: staffPhotos[s.id],
+    color: "from-sky-100 to-blue-200",
+  })),
   { title: "Cardiac OPD", category: "facilities", color: "from-sky-100 to-blue-200" },
   { title: "Echo & ECG", category: "facilities", color: "from-red-100 to-orange-200" },
   { title: "Laboratory", category: "facilities", color: "from-blue-100 to-sky-200" },

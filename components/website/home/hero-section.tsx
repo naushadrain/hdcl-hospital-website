@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { hospitalBuilding } from "@/lib/images";
 import { useTranslations } from "next-intl";
 import { Activity, CalendarDays, FlaskConical, HeartPulse, Phone, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -52,7 +53,8 @@ export default function HeroSection() {
         {/* Right Image — hospital building */}
         <div className="relative mx-auto h-80 w-full max-w-xl overflow-hidden rounded-3xl shadow-xl md:h-120">
           <Image
-            src="/images/hospital/HDCL-hospital.jpeg"
+            src={hospitalBuilding}
+            placeholder="blur"
             alt={`${siteConfig.name} building`}
             fill
             priority

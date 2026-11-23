@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import { z } from "zod";
 
 export const doctorSchema = z.object({
@@ -10,8 +11,8 @@ export const doctorSchema = z.object({
   qualification: z.string().optional(),
   // Short lines shown under the qualification (institution, positions, ...)
   highlights: z.array(z.string()).optional(),
-  // Path inside /public, e.g. "/images/doctors/rajesh-shah.webp"
-  photo: z.string().optional(),
+  // Imported image (see lib/images.ts) or a path inside /public
+  photo: z.custom<string | StaticImageData>().optional(),
 });
 
 export type Doctor = z.infer<typeof doctorSchema>;

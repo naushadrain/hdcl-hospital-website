@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { hospitalBuilding } from "@/lib/images";
 import { getTranslations } from "next-intl/server";
 import {
   Activity,
@@ -83,7 +84,8 @@ export default async function CampsPage() {
           <div className="animate-in fade-in slide-in-from-right-6 relative duration-700">
             <div className="relative h-80 overflow-hidden rounded-3xl shadow-xl md:h-105">
               <Image
-                src="/images/hospital/HDCL-hospital.jpeg"
+                src={hospitalBuilding}
+                placeholder="blur"
                 alt={siteConfig.name}
                 fill
                 priority

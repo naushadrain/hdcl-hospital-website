@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, ImageIcon, X, ZoomIn } from "lucide-react";
 import type { GalleryCategory, GalleryItem } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const categories: ("all" | GalleryCategory)[] = ["all", "hospital", "team", "facilities", "camps"];
+const categories: ("all" | GalleryCategory)[] = ["all", "hospital", "team", "staff", "facilities", "camps"];
 
 type Props = {
   items: GalleryItem[];
@@ -93,9 +93,14 @@ export default function GalleryGrid({ items, filterable = false }: Props) {
                 sizes="(min-width: 768px) 25vw, 50vw"
                 className="object-cover object-top transition duration-500 group-hover:scale-110"
               />
-              <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/0 to-black/0 p-3 opacity-90 transition group-hover:opacity-100">
-                <span className="flex items-center justify-between gap-2 text-sm font-medium text-white">
-                  {item.title}
+              <span className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/75 via-black/0 to-black/0 p-3 opacity-95 transition group-hover:opacity-100">
+                <span className="flex items-end justify-between gap-2 text-white">
+                  <span className="min-w-0">
+                    <span className="block text-sm leading-tight font-semibold">{item.title}</span>
+                    {item.subtitle && (
+                      <span className="mt-0.5 block text-xs leading-tight text-white/80">{item.subtitle}</span>
+                    )}
+                  </span>
                   <ZoomIn size={16} className="shrink-0 opacity-0 transition group-hover:opacity-100" />
                 </span>
               </span>
@@ -164,11 +169,12 @@ export default function GalleryGrid({ items, filterable = false }: Props) {
 
           <figure className="flex max-h-full w-full max-w-4xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
             <div className="relative h-[75vh] w-full">
-              <Image key={current.image} src={current.image!} alt={current.title} fill sizes="90vw" className="animate-in zoom-in-95 object-contain duration-300" />
+              <Image key={current.title} src={current.image!} alt={current.title} fill sizes="90vw" className="animate-in zoom-in-95 object-contain duration-300" />
             </div>
             <figcaption className="mt-4 text-center text-white">
-              {current.title}
-              <span className="ml-3 text-sm text-white/60">
+              <span className="block text-lg font-semibold">{current.title}</span>
+              {current.subtitle && <span className="block text-sm text-white/80">{current.subtitle}</span>}
+              <span className="mt-1 block text-xs text-white/60">
                 {openIndex! + 1} / {photos.length}
               </span>
             </figcaption>
