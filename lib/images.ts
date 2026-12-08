@@ -4,19 +4,19 @@
 // instead of a cached old copy. It also provides width/height and a blur preview.
 import hospitalBuilding from "@/public/images/hospital/HDCL-hospital.png";
 
-import balKrishnaOrgyan from "@/public/images/doctors/bal-krishna-orgyan.webp";
-import birjendraKumarSah from "@/public/images/doctors/birjendra-kumar-sah.webp";
-import dharmanathYadav from "@/public/images/doctors/dharmanath-yadav.webp";
-import dipendraSingh from "@/public/images/doctors/dipendra-singh.webp";
-import kumudKumarDhital from "@/public/images/doctors/kumud-kumar-dhital.webp";
-import rajeshShah from "@/public/images/doctors/rajesh-shah.webp";
-import sanjayPrasadSah from "@/public/images/doctors/sanjay-prasad-sah.webp";
+import balKrishnaOrgyan from "@/public/images/doctors/bal-krishna-orgyan.jpeg";
+import birjendraKumarSah from "@/public/images/doctors/birjendra-kumar-sah.jpeg";
+import dharmanathYadav from "@/public/images/doctors/dharmanath-yadav.jpeg";
+import dipendraSingh from "@/public/images/doctors/dipendra-singh.jpeg";
+import kumudKumarDhital from "@/public/images/doctors/kumud-kumar-dhital.jpeg";
+import rajeshShah from "@/public/images/doctors/rajesh-shah.jpeg";
+import sanjayPrasadSah from "@/public/images/doctors/sanjay-prasad-sah.jpeg";
 
-import staffHealthAssistant from "@/public/images/staff/web/health-assistant.webp";
-import staffMamta from "@/public/images/staff/web/mamta-kumari-chaudhary.webp";
-import staffNitesh from "@/public/images/staff/web/nitesh-kumar-chaudhary.webp";
-import staffReceptionist from "@/public/images/staff/web/receptionist.webp";
-import staffSugawati from "@/public/images/staff/web/sugawati-das-tatma.webp";
+import staffHealthAssistant from "@/public/images/staff/health-assistant.jpeg";
+import staffMamta from "@/public/images/staff/mamta-kumari-chaudhary.jpeg";
+import staffNitesh from "@/public/images/staff/nitesh-kumar-chaudhary.jpeg";
+import staffReceptionist from "@/public/images/staff/receptionist.jpeg";
+import staffSugawati from "@/public/images/staff/sugawati-das-tatma.jpeg";
 
 export { hospitalBuilding };
 
